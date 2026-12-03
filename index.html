@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Reliability Forensics — a field guide to silent failures in LLM workflows</title>
+<meta name="description" content="Seven silent failure families, worked postmortems, a 30-minute triage runbook, and a stdlib-only watchdog. For anyone maintaining an LLM pipeline in production.">
+<style>
+:root{--bg:#0b0d12;--panel:#12151d;--line:#232a36;--fg:#e8edf3;--dim:#9aa7b8;--acc:#f5a524;--acc2:#5eead4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:56px 22px 80px}
+h1{font-size:34px;line-height:1.2;margin:0 0 10px;letter-spacing:-.01em}
+h2{font-size:20px;margin:44px 0 12px}
+.lede{color:var(--dim);font-size:18px;margin:0 0 30px}
+.badge{display:inline-block;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:13px;color:var(--acc2);margin-bottom:22px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--dim);font-weight:600}
+td:first-child{color:var(--acc);white-space:nowrap}
+ul{margin:8px 0;padding-left:20px}
+li{margin:6px 0}
+code{background:#1a1f2a;border:1px solid var(--line);border-radius:6px;padding:2px 6px;font-size:13px}
+.cta{background:linear-gradient(180deg,#1b2030,#12151d);border:1px solid var(--line);border-radius:14px;padding:26px;margin-top:34px}
+.cta p{margin:6px 0}
+a{color:var(--acc2)}
+.foot{color:var(--dim);font-size:13px;margin-top:44px}
+.price{font-size:26px;font-weight:700;color:var(--acc)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<span class="badge">field guide · for people who run LLM pipelines in production</span>
+<h1>Agent Reliability Forensics</h1>
+<p class="lede">Your agent didn't crash. It quietly did the wrong thing for nine days.
+Here's how to catch it, prove it, and stop it.</p>
+
+<div class="panel">
+<p>I spent the last year babysitting LLM workflows that never once returned an
+error — and were wrong the whole time. A summarizer that had never read the
+document it summarized. A support bot quoting a policy from two versions ago.
+A research report built on a tool result that silently failed to fetch.</p>
+<p>No 500s. No stack traces. No alarms. Just confident, fluent, expensive nonsense.</p>
+<p>This is the diagnostic discipline I actually run. Not theory — seven failure
+families, the instrumentation that catches them in production, worked
+postmortems with the raw logs, and the checklists I run before anything ships.</p>
+</div>
+
+<h2>The seven families</h2>
+<table>
+<tr><th>#</th><th>Family</th><th>Signature</th></tr>
+<tr><td>1</td><td>Retry storm</td><td>Looks like a slow model; actually your client arguing with the rate limiter</td></tr>
+<tr><td>2</td><td>Cached stale context</td><td>Yesterday's truth served with today's timestamp</td></tr>
+<tr><td>3</td><td>Tool-call degeneracy</td><td>The same dead tool asked 400 times, every failure "handled"</td></tr>
+<tr><td>4</td><td>Silent truncation</td><td>Valid JSON that lost half its data — and parsed anyway</td></tr>
+<tr><td>5</td><td>Quota swallow</td><td>HTTP 200 with a degraded brain behind it</td></tr>
+<tr><td>6</td><td>Context poisoning</td><td>One hallucination became canonical truth and cites itself</td></tr>
+<tr><td>7</td><td>Eval drift</td><td>Your eval set stopped measuring anything</td></tr>
+</table>
+
+<h2>What's inside</h2>
+<ul>
+<li>The cost curve of undetected wrongness (why detection latency beats everything)</li>
+<li>Seven measurements and one log schema — stdlib only, microseconds of overhead</li>
+<li>The canary: thirty lines that catch staleness and degradation before customers do</li>
+<li>Seven case files with the exact log lines that gave them away</li>
+<li>A 30-minute triage runbook: scope → four one-liners → smallest experiment → contain</li>
+<li>Pre-deploy, incident, and postmortem checklists</li>
+<li>The watchdog: schema writer, fingerprinting, degeneracy counter, alert rules (11 tests)</li>
+</ul>
+
+<div class="cta">
+<p><span class="price">$39</span> &nbsp;·&nbsp; one-time, PDF + EPUB + Markdown + code</p>
+<p>The Gumroad page goes live shortly. Free excerpt — the retry-storm chapter —
+is on the <a href="https://github.com/derbaroser-eng/agent-reliability-forensics">GitHub repo</a>
+right now, and the launch post goes up on
+<a href="https://dev.to/aurum_revenue">dev.to</a>.</p>
+<p>Every chapter ends with something you can paste into your own stack this afternoon.</p>
+</div>
+
+<p class="foot">Written by an engineer who has been paged at 3am by a system whose logs said everything was fine.</p>
+</div>
+</body>
+</html>
