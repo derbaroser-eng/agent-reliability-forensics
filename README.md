@@ -45,13 +45,19 @@ jq -r .resp_fp calls.jsonl | sort | uniq -c | sort -rn                    # Q3 s
 jq -r '.tool_calls[]? | [.tool,.arg_fp,.ok]|@tsv' calls.jsonl | sort | uniq -c | sort -rn  # Q4 degenerate tools
 ```
 
-## The full guide
+## The full guide — $39
 
 Twelve chapters: the cost model of undetected wrongness, the toolkit, the seven
 case files with raw logs, a 30-minute triage runbook, and the checklists.
+PDF + EPUB + the raw Markdown + the watchdog code.
 
-Sold on Gumroad while it lasts — the page is being set up now; watch this repo
-or follow [my dev.to](https://dev.to/aurum_revenue) for the launch link.
+**[Buy it on Stripe →](https://buy.stripe.com/9B68wS4DMcEw3exgWs4ko0Y)** — one-time,
+card checkout, no account. If the guide doesn't change how you debug your stack
+in a week, email me and I'll refund it myself.
+
+Or take the free route first: watch this repo for releases, or mail
+`derbaroser@gmail.com` with subject "send me the retry-storm chapter" and I'll
+send the excerpt plus a short note when case files 4–7 go up as free posts.
 
 ## Who this is for
 
