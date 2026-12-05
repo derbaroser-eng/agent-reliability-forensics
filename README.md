@@ -45,6 +45,21 @@ jq -r .resp_fp calls.jsonl | sort | uniq -c | sort -rn                    # Q3 s
 jq -r '.tool_calls[]? | [.tool,.arg_fp,.ok]|@tsv' calls.jsonl | sort | uniq -c | sort -rn  # Q4 degenerate tools
 ```
 
+## Case files (open issues)
+
+Each failure family gets a short public case file — symptom, fingerprint, the
+first three queries to run, and the smallest experiment that confirms it.
+Start with the one that matches your pager:
+
+1. [Cached stale context](https://github.com/derbaroser-eng/agent-reliability-forensics/issues/1)
+2. [Tool-call degeneracy](https://github.com/derbaroser-eng/agent-reliability-forensics/issues/2)
+3. [Silent truncation](https://github.com/derbaroser-eng/agent-reliability-forensics/issues/3)
+4. [Quota swallow](https://github.com/derbaroser-eng/agent-reliability-forensics/issues/4)
+5. [Context poisoning](https://github.com/derbaroser-eng/agent-reliability-forensics/issues/5)
+6. [Eval drift](https://github.com/derbaroser-eng/agent-reliability-forensics/issues/6)
+
+(Retry storm — the seventh — is the free excerpt above.)
+
 ## The full guide — $39
 
 Twelve chapters: the cost model of undetected wrongness, the toolkit, the seven
