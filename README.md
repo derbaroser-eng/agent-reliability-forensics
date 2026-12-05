@@ -29,6 +29,9 @@ gave them away, and the checklists I run before anything ships.
 full retry-storm chapter, including the code that fixed it. Share it with your
 team. It is the chapter most people need first.
 
+The launch post — the retry-storm story as I lived it — is on dev.to:
+[Our AI agent wasn't slow. It was arguing with the rate limiter.](https://dev.to/aurum_revenue/our-ai-agent-wasnt-slow-it-was-arguing-with-the-rate-limiter-51ee)
+
 ## The companion watchdog
 
 The observability layer from the guide: the log envelope, response
